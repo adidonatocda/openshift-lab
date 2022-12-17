@@ -1,5 +1,5 @@
-FROM quay.io/projectquay/golang:1.15
-RUN go get -u github.com/go-sql-driver/mysql
+FROM quay.io/projectquay/golang:1.17
+RUN go mod init && go get -u github.com/go-sql-driver/mysql
 ADD basic_reader.go ./
 RUN go build -o basic_reader 
 ENV PORT 8080
